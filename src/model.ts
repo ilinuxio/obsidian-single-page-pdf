@@ -40,6 +40,8 @@ export interface PrintOptions {
   margins: { top: number; bottom: number; left: number; right: number };
   printBackground: boolean;
   displayHeaderFooter: false;
+  generateTaggedPDF: boolean;
+  generateDocumentOutline: boolean;
 }
 
 export interface Dimensions {
