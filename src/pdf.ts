@@ -77,6 +77,9 @@ function buildPrintOptions(
     margins: { top: 0, bottom: 0, left: 0, right: 0 },
     printBackground: true,
     displayHeaderFooter: false,
+    // Chromium builds the outline from the tagged heading structure.
+    generateTaggedPDF: true,
+    generateDocumentOutline: true,
   };
 }
 

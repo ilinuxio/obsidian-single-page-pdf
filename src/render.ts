@@ -136,6 +136,8 @@ export async function renderMarkdown(
 
   const title: string = (frontMatter?.title as string) ?? file.basename;
   const titleEl = viewEl.createEl("h1", { text: title }, (e) => e.addClass("__title__"));
+  // Keep the generated title out of the Markdown heading hierarchy.
+  titleEl.setAttribute("role", "presentation");
   if (textFont) {
     titleEl.style.setProperty("font-family", textFont, "important");
   }

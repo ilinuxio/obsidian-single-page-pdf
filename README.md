@@ -7,6 +7,7 @@ An Obsidian plugin that exports notes as a single-page PDF without page breaks. 
 ## Features
 
 - **Single-page PDF**: No page breaks, entire document on one continuous page
+- **Heading bookmarks**: Automatic nested PDF bookmarks for rendered H1–H6 headings
 - **Auto-calculated height**: Content height measured automatically at A4 width
 - **Preview**: See the rendered content before exporting
 - **User fonts**: Respects your Obsidian font settings
@@ -39,6 +40,14 @@ An Obsidian plugin that exports notes as a single-page PDF without page breaks. 
 
 1. Right-click a `.md` file in the file explorer
 2. Select "Export to single-page PDF"
+
+### Heading bookmarks
+
+Open the exported PDF's bookmarks/outline panel to jump to headings within the single page. Bookmarks follow document order, and each heading is nested under the nearest preceding heading of a higher level. Skipped levels do not create empty bookmarks; repeated heading names keep separate destinations. Navigation retains the reader's current zoom.
+
+Labels use the rendered heading text, including inline formatting and Unicode. Hidden headings and heading-like text in code blocks are excluded. The generated document title remains visible but is excluded from the outline, so a note beginning at H2 keeps its own hierarchy. A note without headings has no heading bookmarks.
+
+Verified with Obsidian **1.12.7**, Electron **39.8.3**, and Obsidian's built-in PDF reader (PDF.js **5.3.34**). Bookmarks require Electron's experimental document-outline and tagged-PDF support; other runtimes may export without bookmarks. Enabling PDF tagging for outline generation does not establish accessibility compliance.
 
 ## Build
 
